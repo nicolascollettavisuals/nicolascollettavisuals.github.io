@@ -76,5 +76,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   .reel figure:first-child{grid-column:1/-1}
   .muro img{flex-basis:calc(var(--r)*120px)}
 }
+/* telefono: il video sta in alto e sfuma, il testo gli sta sotto */
+@media(max-width:800px) and (orientation:portrait){
+  .apertura video{height:80%}
+  h1{font-size:min(14.6vw,104px);white-space:nowrap}
+  .apertura::after{background:linear-gradient(#0b0c0d00 40%,#0b0c0dcc 62%,#0b0c0d 79.5%)}
+  .testo{padding-bottom:28px}
+  .testo p{margin-top:16px}
+}
 @media(max-width:420px){.nome{font-size:19px}nav{gap:12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play span{transition:none}}

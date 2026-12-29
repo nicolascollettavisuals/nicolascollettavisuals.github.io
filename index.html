@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://nicolascollettavisuals.github.io/img/sipario.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312202a'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' fill='%23d8c08c' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="font/cormorant.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="stile.css?v=3">
 </head>
 <body>
 
@@ -27,7 +27,17 @@
 
 <main>
 <section class="apertura" id="inizio">
-  <video id="loop" src="video/apertura.mp4?v=4" poster="img/puglia-1.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  <video id="loop" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+  <script>
+    { // Showreel verticale sul telefono, orizzontale sugli schermi larghi
+      const v = document.getElementById('loop'), stretto = matchMedia('(max-width:800px) and (orientation:portrait)');
+      const scegli = () => {
+        v.poster = stretto.matches ? 'img/apertura-telefono.jpg' : 'img/puglia-1.jpg';
+        v.src = stretto.matches ? 'video/apertura-telefono.mp4' : 'video/apertura.mp4?v=4';
+      };
+      v.muted = true; scegli(); stretto.addEventListener('change', scegli);
+    }
+  </script>
   <div class="testo">
     <h1>Nicolas Colletta</h1>
     <p>Faccio sembrare un film la tua auto, la tua palestra o il tuo resort. Camera o AI, in tutta la Puglia.</p>
