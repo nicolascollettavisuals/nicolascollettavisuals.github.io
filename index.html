@@ -34,6 +34,7 @@
       const scegli = () => {
         v.poster = stretto.matches ? 'img/apertura-telefono.jpg' : 'img/puglia-1.jpg';
         v.src = stretto.matches ? 'video/apertura-telefono.mp4' : 'video/apertura.mp4?v=4';
+        if (!matchMedia('(prefers-reduced-motion:reduce)').matches) v.play().catch(() => {});
       };
       v.muted = true; scegli(); stretto.addEventListener('change', scegli);
     }
